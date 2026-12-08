@@ -31,6 +31,7 @@ enum SceneIDs // cannot be negative <0
 {
     TEXT_SCENE = 1,
     WELCOME_SCENE = 2,
+    PONG_SAVER_SCENE = 3,
 };
 
 

@@ -12,6 +12,7 @@
 #include "scene/SceneManager.h"
 #include "scene/text_scene/TextScene.h"
 #include "scene/welcome_scene/WelcomeScene.h"
+#include "scene/pong_saver_scene/PongSaverScene.h"
 
 #include "BLE/BleServerBridge.h"
 
@@ -34,7 +35,7 @@ SceneManager smgr;
 /*=== SCENES ===*/
 TextScene _TextScene(font_mgr);
 WelcomeScene _WelcomeScene(font_mgr);
-
+PongSaverScene _PongSaverScene(font_mgr);
 /*=== END SCENES ===*/
 
 /*=== SERIAL PARSER OBSCOLETE*/
@@ -51,6 +52,7 @@ void pushNewScenes()
 {
   smgr.pushNewScene(&_TextScene);
   smgr.pushNewScene(&_WelcomeScene);
+  smgr.pushNewScene(&_PongSaverScene);
 }
 
 void handle_ble_server_events()

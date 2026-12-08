@@ -21,6 +21,7 @@ public:
     virtual void onCommand(const uint8_t* data, size_t n) = 0;
 
     const int ID;
+protected:
     FontManager& font_mgr;
 };
 

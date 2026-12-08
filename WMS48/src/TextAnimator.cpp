@@ -66,7 +66,7 @@ void TextAnimator::update(float deltaTime)
     }
     if (a->animation_mode == AnimMode::PING_PONG_INSIDE)
     {
-        if (a->speed_x > 0 && pos_x + txt_w-1 > WIDTH) // right edge
+        if (a->speed_x > 0 && pos_x + txt_w-1 > WIDTH+1) // right edge
         {
             a->speed_x *= -1;
         }

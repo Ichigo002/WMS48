@@ -102,12 +102,17 @@ private:
     uint8_t buff_rows[4];
 
     // pointers to 2 buffers
-    volatile uint8_t (*ptr_rebuild_bitplane)[HEIGHT][6] = bitplanes_A;
-    volatile uint8_t (*ptr_ready_bitplane)[HEIGHT][6] = bitplanes_B;
+    volatile uint8_t (*ptr_rebuild_bitplane)[HEIGHT][WIDTH / 8] = bitplanes_A;
+    volatile uint8_t (*ptr_ready_bitplane)[HEIGHT][WIDTH / 8] = bitplanes_B;
 
-    volatile uint8_t bitplanes_A[5][HEIGHT][6]; // 5 bitplanes, [bitplane][rows][columns raw byte]
-    volatile uint8_t bitplanes_B[5][HEIGHT][6]; // 5 bitplanes, [bitplane][rows][columns raw byte]
+    volatile uint8_t bitplanes_A[5][HEIGHT][WIDTH / 8]; // 5 bitplanes, [bitplane][rows][columns {raw byte}]
+    volatile uint8_t bitplanes_B[5][HEIGHT][WIDTH / 8]; // 5 bitplanes, [bitplane][rows][columns {raw byte}]
 
+
+    /* ABSTRACT BUFFER 
+       Ready to use buffer. Write your frame here only. 1st layer of abstraction
+       Every pixel has 1 byte allocated. 1 byte = 1 pixel brigthness level 0-32
+       */
     uint8_t abstract_buffer[WIDTH][HEIGHT]; // [x][y]
     /*
         00000000 00000000 00000000 00000000 00000000 00000000  0

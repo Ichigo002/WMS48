@@ -51,10 +51,10 @@ void Display::setup(uint8_t refresh_freq_hz)
 
     calculateRefresh(refresh_freq_hz);
     setBrightness(1);
-    instance = this;
-    
 
-    timer = timerBegin(10000000); // 1Mhz clock
+    instance = this;
+
+    timer = timerBegin(10000000); // 1MHz clock
 
     timerAttachInterrupt(timer, &Display::refreshISR);
     timerAlarm(timer, ticks_per_row_refresh, true, 0);
@@ -148,15 +148,14 @@ void Display::buildBitPlanes()
     {
         for (byte j = 0; j < HEIGHT; j++) // each row loop
         {
-            for (byte g = 0; g < 6; g++)
+            for (byte g = 0; g < 6; g++) // clean all bytes
             {
                 ptr_rebuild_bitplane[i][j][g] = 0;
             }
 
             for (byte l = 0; l < WIDTH; l++) // each column loop
             {
-
-                if (abstract_buffer[l][j] & (1 << (i)))
+                if (abstract_buffer[l][j] & (1 << (i))) // 101 & 010 => 0 or 101 & 100 => 1
                 {
                     m = map_x[l];
                     which_buff = (m - (m % 8)) / 8;
@@ -210,7 +209,7 @@ void Display::refresh_row(int row)
     for (size_t i = 0; i < 4; i++)
     {
 
-        for (uint8_t j = 0; j < 8; j++)
+        for (uint8_t j = 0; j < 8; j++) // shifts out bits to shift registers
         {
             if (buff_rows[i] & (1 << j))
             {

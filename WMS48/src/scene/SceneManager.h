@@ -3,7 +3,6 @@
 
 #include "graphics/Graphics.h"
 #include "Scene.h"
-#include "BLE/Protocol.h"
 #include <vector>
 
 class SceneManager
@@ -11,6 +10,8 @@ class SceneManager
 public:
     SceneManager();
     ~SceneManager();
+
+    static SceneManager* instance;
 
     void pushNewScene(Scene *s);
 

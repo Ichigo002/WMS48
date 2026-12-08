@@ -58,6 +58,7 @@ public:
     // prints help tree into Stream
     void printHelp(Stream& s);
 
+
 private:
 
     void makeHelpDecoration(String& h);

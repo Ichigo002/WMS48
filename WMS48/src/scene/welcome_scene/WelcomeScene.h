@@ -1,11 +1,8 @@
 #ifndef WELCOME_SCENE_H
 #define WELCOME_SCENE_H
 
-#include "scene/Scene.h"
-#include "ByteReader.h"
-#include "BLE/Protocol.h"
+#include "scene/SceneManager.h"
 #include "TextAnimator.h"
-#include <Arduino.h>
 
 class WelcomeScene : public Scene
 {

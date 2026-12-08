@@ -1,4 +1,5 @@
 #include "WelcomeScene.h"
+#include "BLE/Protocol.h"
 
 WelcomeScene::WelcomeScene(FontManager& font_mgr)
     : Scene(SceneIDs::WELCOME_SCENE, font_mgr)
@@ -47,6 +48,11 @@ void WelcomeScene::update(float deltaTime)
 {
     animator.update(deltaTime);
     animator2.update(deltaTime);
+
+    if(!animator2.isAnimationPlaying())
+    {
+        SceneManager::instance->switchScene(SceneIDs::PONG_SAVER_SCENE);
+    }
 }
 
 void WelcomeScene::draw(Graphics &g)
