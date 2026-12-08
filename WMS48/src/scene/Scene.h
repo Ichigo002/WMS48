@@ -2,6 +2,7 @@
 #define SCENE_H
 
 #include "graphics/Graphics.h"
+#include "ByteReader.h"
 #include "graphics/fonts/FontManager.h"
 
 class Scene

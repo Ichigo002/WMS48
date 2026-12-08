@@ -27,7 +27,7 @@ WelcomeScene::~WelcomeScene()
 void WelcomeScene::setup()
 {
     int y_off = 15;
-    int st_pos = 2 * HEIGHT;
+    int st_pos = 1.5f * HEIGHT;
 
     for (size_t i = 0; i < asize; i++)
     {
@@ -35,6 +35,8 @@ void WelcomeScene::setup()
         a[i].anim_settings.speed_y = anim_speed;
         a[i].anim_settings.start_pos_y = st_pos + 9 * i + y_off * (i == 0 ? 0 : 1);
     }
+
+   // a[0].anim_settings.speed_y = anim_speed - 8;
 
     a[0].anim_settings.start_pos_x = 8;
 
@@ -84,24 +86,5 @@ void WelcomeScene::draw(Graphics &g)
 
 void WelcomeScene::onCommand(const uint8_t *data, size_t n)
 {
-    // ByteReader r(data, n);
-    // uint8_t op;
-    // if(!r.u8(op)) return;
-
-    // switch (op)
-    // {
-    // case BLE_CMD_SCENE::OP_UPDATE_VALUES:
-    //     int8_t v;
-    //     if(r.i8(v))
-    //     {
-    //         speed_y = v;
-    //         setup();
-    //         onEnter();
-    //     }
-    //     r.skip(n-2);
-    //     break;
-
-    // default:
-    //     break;
-    // }
+    
 }

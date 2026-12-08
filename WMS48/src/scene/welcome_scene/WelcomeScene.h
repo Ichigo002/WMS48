@@ -24,6 +24,6 @@ private:
     TextAnimator a[4];
     const uint8_t asize = 4;
 
-    int anim_speed = -20;
+    int anim_speed = -28;
 };
 #endif
