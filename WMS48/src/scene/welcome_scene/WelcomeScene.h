@@ -21,9 +21,9 @@ public:
     virtual void onCommand(const uint8_t* data, size_t n);
 
 private:
-    TextAnimator animator;
-    TextAnimator animator2;
+    TextAnimator a[4];
+    const uint8_t asize = 4;
 
-
+    int anim_speed = -20;
 };
 #endif

@@ -1,17 +1,23 @@
 #include "WelcomeScene.h"
 #include "BLE/Protocol.h"
 
-WelcomeScene::WelcomeScene(FontManager& font_mgr)
+WelcomeScene::WelcomeScene(FontManager &font_mgr)
     : Scene(SceneIDs::WELCOME_SCENE, font_mgr)
 {
-    animator.text_settings.font = &font_mgr.getFont(FONT_NATALIA);
-    animator.text_settings.text = "WMS48";
-    animator.anim_settings.animation_mode = AnimMode::SINGLE;
 
-    animator2.text_settings.font = &font_mgr.getFont(FONT_NATALIA);
-    animator2.text_settings.text = "Wiktor";
-    animator2.anim_settings.animation_mode = AnimMode::SINGLE;
+    for (size_t i = 0; i < asize; i++)
+    {
+        a[i].text_settings.font = &font_mgr.getFont(FONT_NATALIA);
+        a[i].anim_settings.animation_mode = AnimMode::SINGLE;
+    }
 
+    a[0].text_settings.text = "WMS48";
+
+    a[1].text_settings.text = "world.";
+
+    a[2].text_settings.text = "execute";
+
+    a[3].text_settings.text = "(me);";
 }
 
 WelcomeScene::~WelcomeScene()
@@ -20,36 +26,49 @@ WelcomeScene::~WelcomeScene()
 
 void WelcomeScene::setup()
 {
-    animator.anim_settings.speed_x = 0;
-    animator.anim_settings.speed_y = -20;
-    animator.anim_settings.start_pos_x = 8;
-    animator.anim_settings.start_pos_y = 2*HEIGHT;
-    
+    int y_off = 15;
+    int st_pos = 2 * HEIGHT;
 
-    animator2.anim_settings.speed_x = 0;
-    animator2.anim_settings.speed_y = -20;
-    animator2.anim_settings.start_pos_x = 9;
-    animator2.anim_settings.start_pos_y = 2*HEIGHT + 9;
+    for (size_t i = 0; i < asize; i++)
+    {
+        a[i].anim_settings.speed_x = 0;
+        a[i].anim_settings.speed_y = anim_speed;
+        a[i].anim_settings.start_pos_y = st_pos + 9 * i + y_off * (i == 0 ? 0 : 1);
+    }
+
+    a[0].anim_settings.start_pos_x = 8;
+
+    a[1].anim_settings.start_pos_x = 0;
+
+    a[2].anim_settings.start_pos_x = 9;
+
+    a[3].anim_settings.start_pos_x = 24;
 }
 
 void WelcomeScene::onEnter()
 {
-    animator.start();
-    animator2.start();
+    for (size_t i = 0; i < asize; i++)
+    {
+        a[i].start();
+    }
 }
 
 void WelcomeScene::onExit()
 {
-    animator.stop();
-    animator2.stop();
+    for (size_t i = 0; i < asize; i++)
+    {
+        a[i].stop();
+    }
 }
 
 void WelcomeScene::update(float deltaTime)
 {
-    animator.update(deltaTime);
-    animator2.update(deltaTime);
+    for (size_t i = 0; i < asize; i++)
+    {
+        a[i].update(deltaTime);
+    }
 
-    if(!animator2.isAnimationPlaying())
+    if (!a[asize-1].isAnimationPlaying())
     {
         SceneManager::instance->switchScene(SceneIDs::PONG_SAVER_SCENE);
     }
@@ -57,11 +76,13 @@ void WelcomeScene::update(float deltaTime)
 
 void WelcomeScene::draw(Graphics &g)
 {
-    animator.draw(g);
-    animator2.draw(g);
+    for (size_t i = 0; i < asize; i++)
+    {
+        a[i].draw(g);
+    }
 }
 
-void WelcomeScene::onCommand(const uint8_t* data, size_t n)
+void WelcomeScene::onCommand(const uint8_t *data, size_t n)
 {
     // ByteReader r(data, n);
     // uint8_t op;
@@ -79,9 +100,8 @@ void WelcomeScene::onCommand(const uint8_t* data, size_t n)
     //     }
     //     r.skip(n-2);
     //     break;
-    
+
     // default:
     //     break;
     // }
-    
 }
