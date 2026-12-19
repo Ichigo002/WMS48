@@ -34,38 +34,33 @@ enum SceneIDs // cannot be negative <0
     PONG_SAVER_SCENE = 3,
 };
 
-//Text scene commands:
-/*
-
-change  font size
-opcode 0x02
-2nd value: 0x01 -> 1pt, 0x02 -> 2pt
-
-
-
-
-*/
-
 
 namespace BLE_CMD_SCENE {
     /*
-    NAME: Set only raw text. TEST COMMAND
+    NAME: Set only raw text.
     BODY:
-        OP_CODE, [0]
-        TEXT BYTES... [length: n-1]
+        1. int - opcode
+        2. string
     */
     constexpr const uint8_t OP_SET_TEXT = 0x01;
 
     /*
-    NAME: updates integer values
+    NAME: Change font size
     BODY:
-        OP_CODE, [0]
-        VALUE1 (int8_t), [1]
-        VALUE2 (int8_t), [2]
-        ...
-        VALUEN (int8_t), [n-1]
+        1. int - opcode
+        2. int - font size [0x01 = 1pt, 0x02 = 2pt]
     */
-    constexpr const uint8_t OP_UPDATE_VALUES = 0x02;
+    constexpr const uint8_t OP_CHANGE_FONT_SIZE = 0x02;
+
+    /*
+    NAME: Change font size
+    BODY:
+        1. int - opcode
+        2. int - font [0x01 = monospacce, 0x02 = sans serif]
+    */
+    constexpr const uint8_t OP_CHANGE_FONT = 0x03;
+
+    
 }
 
 #endif
