@@ -84,7 +84,7 @@ void WelcomeScene::draw(Graphics &g)
     }
 }
 
-void WelcomeScene::onCommand(const uint8_t *data, size_t n)
+void WelcomeScene::onCommand(uint8_t op_code, ByteReader* br)
 {
     
 }

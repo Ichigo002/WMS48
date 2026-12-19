@@ -20,7 +20,14 @@ public:
     virtual void update(float deltaTime);
     virtual void draw(Graphics& g);
 
-    virtual void onCommand(const uint8_t* data, size_t n);
+    virtual void onCommand(uint8_t op_code, ByteReader* br);
 
+protected:
+    void changeTxt(String _new);
+
+private:
+    String txt;
+    std::vector<String> txts;
+    bool changed;
 };
 #endif

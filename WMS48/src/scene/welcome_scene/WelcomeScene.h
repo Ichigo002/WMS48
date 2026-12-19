@@ -18,7 +18,7 @@ public:
     virtual void update(float deltaTime);
     virtual void draw(Graphics& g);
 
-    virtual void onCommand(const uint8_t* data, size_t n);
+    virtual void onCommand(uint8_t op_code, ByteReader* br);
 
 private:
     TextAnimator a[4];

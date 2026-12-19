@@ -34,6 +34,18 @@ enum SceneIDs // cannot be negative <0
     PONG_SAVER_SCENE = 3,
 };
 
+//Text scene commands:
+/*
+
+change  font size
+opcode 0x02
+2nd value: 0x01 -> 1pt, 0x02 -> 2pt
+
+
+
+
+*/
+
 
 namespace BLE_CMD_SCENE {
     /*

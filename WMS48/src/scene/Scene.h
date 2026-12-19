@@ -19,7 +19,7 @@ public:
     virtual void update(float deltaTime) = 0;
     virtual void draw(Graphics& g) = 0;
 
-    virtual void onCommand(const uint8_t* data, size_t n) = 0;
+    virtual void onCommand(uint8_t op_code, ByteReader* br) = 0;
 
     const int ID;
 protected:

@@ -1,6 +1,6 @@
 #include "TextScene.h"
 
-TextScene::TextScene(FontManager& font_mgr)
+TextScene::TextScene(FontManager &font_mgr)
     : Scene(SceneIDs::TEXT_SCENE, font_mgr)
 {
 }
@@ -11,6 +11,7 @@ TextScene::~TextScene()
 
 void TextScene::setup()
 {
+    changeTxt("Text Scene");
 }
 
 void TextScene::onEnter()
@@ -23,30 +24,41 @@ void TextScene::onExit()
 
 void TextScene::update(float deltaTime)
 {
+    if (changed)
+    {
+        changed = false;
+
+      
+    }
 }
 
 void TextScene::draw(Graphics &g)
 {
+
+    g.clear();
+
+    g.drawText(0, 10, txt, 1, 32);
+    
 }
 
-void TextScene::onCommand(const uint8_t* data, size_t n)
+void TextScene::onCommand(uint8_t op_code, ByteReader *br)
 {
-    Serial.println("ONCOMMAND WORKING...");
-    ByteReader r(data, n);
+    // Serial.println("ONCOMMAND WORKING...");
 
-    uint8_t op;
-    String s;
-    if(!r.u8(op)) return;
-
-    switch (op)
+    switch (op_code)
     {
     case BLE_CMD_SCENE::OP_SET_TEXT:
-        r.string(s, n-1);
-        Serial.println(s);
+        br->string(txt, br->size - 1);
+        changed = true;
         break;
-    
+
     default:
         break;
     }
-    
+}
+
+void TextScene::changeTxt(String _new)
+{
+    changed = true;
+    txt = _new;
 }

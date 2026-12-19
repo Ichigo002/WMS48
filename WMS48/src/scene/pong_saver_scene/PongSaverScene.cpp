@@ -3,9 +3,10 @@
 PongSaverScene::PongSaverScene(FontManager& font_mgr)
     : Scene(SceneIDs::PONG_SAVER_SCENE, font_mgr)
 {
-    animator.text_settings.text = "<3";
+    txt = "<3";
     animator.text_settings.font = &font_mgr.getFont(FONT_NATALIA);
     animator.anim_settings.animation_mode = AnimMode::PING_PONG_INSIDE;
+    refresh_cmd = false;
 }
 
 PongSaverScene::~PongSaverScene()
@@ -14,6 +15,8 @@ PongSaverScene::~PongSaverScene()
 
 void PongSaverScene::setup()
 {
+    animator.text_settings.text = txt;
+
     short int xrand = random(17, 26);
     short int yrand = random(17, 26);
     short int xneg = random(-10, 10) > 0 ? 1 : -1;
@@ -21,7 +24,7 @@ void PongSaverScene::setup()
 
     animator.anim_settings.speed_x = xrand * xneg;
     animator.anim_settings.speed_y = yrand * yneg;
-    animator.anim_settings.start_pos_x = 15;
+    animator.anim_settings.start_pos_x = 10;
     animator.anim_settings.start_pos_y = 15;
 }
 
@@ -38,6 +41,14 @@ void PongSaverScene::onExit()
 void PongSaverScene::update(float deltaTime)
 {
     animator.update(deltaTime);
+
+    if(refresh_cmd)
+    {
+        refresh_cmd = false;
+        onExit();
+        setup();
+        onEnter();
+    }
 }
 
 void PongSaverScene::draw(Graphics &g)
@@ -45,26 +56,20 @@ void PongSaverScene::draw(Graphics &g)
     animator.draw(g);
 }
 
-void PongSaverScene::onCommand(const uint8_t* data, size_t n)
+void PongSaverScene::onCommand(uint8_t op_code, ByteReader* br)
 {
-    ByteReader r(data, n);
-    uint8_t op;
-    if(!r.u8(op)) return;
+    Serial.println("ONCOMMAND WORKING...");
 
-    switch (op)
+    switch (op_code)
     {
-    case BLE_CMD_SCENE::OP_UPDATE_VALUES:
-        int8_t v;
-        if(r.i8(v))
-        {
-            speed_y = v;
-            setup();
-            onEnter();
-        }
-        r.skip(n-2);
+    case BLE_CMD_SCENE::OP_SET_TEXT:
+        br->string(txt, br->size - 1);
+        Serial.println(txt);
+        refresh_cmd = true;
         break;
-
     default:
         break;
     }
+
+    refresh_cmd = true;
 }

@@ -14,8 +14,10 @@ class ByteReader
 {
 public:
     ByteReader(const uint8_t *data, size_t len)
-        : p(data), left(data ? len : 0) {}
+        : p(data), left(data ? len : 0), size(len) {}
 
+    const size_t size;
+    
     size_t remaining() const { return left; }
     bool empty() const { return left == 0; }
 
@@ -27,6 +29,7 @@ public:
         advance(1);
         return true;
     }
+    
     bool i8(int8_t &out)
     {
         uint8_t v;

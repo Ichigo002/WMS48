@@ -6,6 +6,7 @@ SceneManager* SceneManager::instance = nullptr;
 SceneManager::SceneManager(/* args */)
 {
     instance = this;
+    clear_scene = false;
 }
 
 SceneManager::~SceneManager()
@@ -30,6 +31,8 @@ void SceneManager::switchScene(int newId)
                 current->onExit();
             current = scene_list[i];
             current->onEnter();
+
+            clear_scene = true;
         }
     }
 }
@@ -66,6 +69,11 @@ void SceneManager::draw(Graphics &g)
 {
     if (current)
     {
+        if(clear_scene)
+        {
+            g.clear();
+            clear_scene = false;
+        }
         current->draw(g);
     }
 }
@@ -74,6 +82,11 @@ void SceneManager::onCommandScene(const uint8_t *d, size_t n)
 {
     if (current)
     {
-        current->onCommand(d, n);
+        ByteReader r(d, n);
+        uint8_t op;
+
+        if(!r.u8(op)) return;
+
+        current->onCommand(op, &r);
     }
 }

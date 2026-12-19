@@ -29,6 +29,7 @@ public:
 
 private:
     Scene* current;
+    bool clear_scene;
 
     std::vector<Scene*> scene_list;
 
