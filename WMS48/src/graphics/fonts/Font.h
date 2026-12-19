@@ -14,9 +14,13 @@ struct Glyph
 class Font
 {
 public:
-    Font(int bitmap_leng, int glyphs_leng, int spacing_, int max_Yoffset, String name) 
-        : bitmap_length(bitmap_leng), glyphs_length(glyphs_leng), spacing(spacing_), max_Yoffset(max_Yoffset), name(name)
-        {};
+    Font(int bitmap_leng, int glyphs_leng, int spacing_, int max_Yoffset, String name)
+        : spacing(spacing_),
+          max_Yoffset(max_Yoffset),
+          name(name),
+          bitmap_length(bitmap_leng),
+          glyphs_length(glyphs_leng)
+    {}
     virtual ~Font() = default;
 
     int getTextWidth(const String& txt, int font_size = 1) const;
