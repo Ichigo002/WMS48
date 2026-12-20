@@ -66,9 +66,9 @@ namespace BLE_CMD_SCENE {
         1. int - opcode
         2. int - mode of operation [0x01 = add, 0x02 = remove]
         3. int - index in the text
-        4. char - new text [only in 'add' mode]
+        4. string - new text [only in 'add' mode]
     */
-    constexpr const uint8_t OP_UPDATE_CHAR_IN_TEXT = 0x04;
+    constexpr const uint8_t OP_UPDATE_STR_IN_TEXT = 0x04;
 
     
 }
