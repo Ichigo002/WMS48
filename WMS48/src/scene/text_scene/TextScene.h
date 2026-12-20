@@ -22,12 +22,16 @@ public:
 
     virtual void onCommand(uint8_t op_code, ByteReader* br);
 
-protected:
+private:
     void changeTxt(String _new);
+    std::vector<String> splitLinesFast(const String& text);
 
 private:
     String txt;
     std::vector<String> txts;
+    uint8_t font_size;
+    String font_name;
+
     bool changed;
 };
 #endif
