@@ -172,8 +172,9 @@ void TextScene::update(float deltaTime)
             anim[i].anim_settings.speed_x = speed;
 
             anim[i].initSettings(!heavy_change);
-            heavy_change = false;
         }
+        
+        heavy_change = false;
     }
 
     for (size_t i = 0; i < 4; i++)
@@ -191,16 +192,6 @@ void TextScene::draw(Graphics &g)
         anim[i].draw(g);
     }
 
-    // for (size_t i = 0; i < txts.size(); i++)
-    // {
-    //     g.drawText(
-    //         0,
-    //         -(font_mgr.getFont(font_name).max_Yoffset) * (i + 1) * font_size, //+ (font_name == FONT_MONOSPACE ? (font_size + 1): 0)
-    //         txts[i],
-    //         font_mgr.getFont(font_name),
-    //         font_size,
-    //         brightness);
-    // }
 }
 
 void TextScene::onCommand(uint8_t op_code, ByteReader *br)
