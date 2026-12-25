@@ -8,13 +8,14 @@ TextScene::TextScene(FontManager &font_mgr)
     speed = 0;
     txt = "";
     changed = true;
-    changed_light = true;
+    start_anim = false;
     font_size = 1;
     font_name = FONT_NATALIA;
 
     for (size_t i = 0; i < 4; i++)
     {
         anim[i].text_settings.text = "";
+        anim[i].anim_settings.animation_mode = AnimMode::LOOP;
     }
     
 }
@@ -150,6 +151,11 @@ void TextScene::update(float deltaTime)
         {
             anim[i].anim_settings.start_pos_y = height;
 
+            if(start_anim)
+                anim[i].anim_settings.start_pos_x = WIDTH;
+            else
+                anim[i].anim_settings.start_pos_x = 0;
+
             if (i >= txts.size())
                 anim[i].stop();
             else
@@ -162,9 +168,11 @@ void TextScene::update(float deltaTime)
             anim[i].text_settings.brightness = brightness;
             anim[i].text_settings.font = &font_mgr.getFont(font_name);
             anim[i].text_settings.font_size = font_size;
+            
             anim[i].anim_settings.speed_x = speed;
 
-            anim[i].initSettings();
+            anim[i].initSettings(!heavy_change);
+            heavy_change = false;
         }
     }
 
@@ -207,6 +215,7 @@ void TextScene::onCommand(uint8_t op_code, ByteReader *br)
 
     case BLE_CMD_SCENE::OP_CHANGE_FONT_SIZE:
         br->u8(font_size);
+        heavy_change = true;
         break;
 
     case BLE_CMD_SCENE::OP_CHANGE_FONT:
@@ -229,7 +238,25 @@ void TextScene::onCommand(uint8_t op_code, ByteReader *br)
         brightness = brg;
         break;
     
-    //case BLE_CMD_SCENE::
+    case BLE_CMD_SCENE::OP_SET_ANIM_STATUS:
+        uint8_t v;
+        br->u8(v);
+        if(v == 0x02)
+        {
+            start_anim = true;
+            speed = -10;
+        }
+        else {
+            start_anim = false;
+            speed = 0;
+        }
+        heavy_change = true;
+        break;
+
+    case BLE_CMD_SCENE::OP_SET_ANIM_SPEED:
+        int8_t v2;
+        br->i8(v2);
+        speed = v2;
 
     default:
         break;

@@ -39,6 +39,7 @@ private:
     uint8_t brightness;
 
     bool changed;
-    bool changed_light;
+    bool heavy_change;
+    bool start_anim;
 };
 #endif

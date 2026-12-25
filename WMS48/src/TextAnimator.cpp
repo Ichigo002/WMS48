@@ -109,7 +109,7 @@ void TextAnimator::draw(Graphics &g)
     g.drawText(pos_x, pos_y + txt_top, t->text, *t->font, t->font_size, t->brightness);
 }
 
-int TextAnimator::initSettings()
+int TextAnimator::initSettings(bool force_running)
 {
     if (t->font == nullptr)
     {
@@ -117,8 +117,12 @@ int TextAnimator::initSettings()
         return -1;
     }
 
-    pos_x = a->start_pos_x;
-    pos_y = a->start_pos_y;
+    if(!force_running)
+    {
+        pos_x = a->start_pos_x;
+        pos_y = a->start_pos_y;
+    }
+
 
     txt_w = t->font->getTextWidth(t->text, t->font_size);
     txt_h = t->font->getTextHeight(t->text, t->font_size);

@@ -61,7 +61,7 @@ public:
     bool isAnimationStopped();
     bool isAnimationPaused();
 
-    int initSettings();
+    int initSettings(bool force_running = false);
 
 private:
     _TextParameters* t;
