@@ -14,7 +14,7 @@ class ByteReader
 {
 public:
     ByteReader(const uint8_t *data, size_t len)
-        : p(data), left(data ? len : 0), size(len) {}
+        : size(len), p(data), left(data ? len : 0) {}
 
     const size_t size;
     
