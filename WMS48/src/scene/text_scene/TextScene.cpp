@@ -177,9 +177,12 @@ void TextScene::update(float deltaTime)
         heavy_change = false;
     }
 
-    for (size_t i = 0; i < 4; i++)
+
+    anim[0].update(deltaTime);
+
+    for (size_t i = 1; i < 4; i++)
     {
-        anim[i].update(deltaTime);
+        anim[i].hardUpdatePosX(anim[0].getPosX());
     }
 }
 

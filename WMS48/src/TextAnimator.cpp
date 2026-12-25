@@ -91,6 +91,16 @@ void TextAnimator::update(float deltaTime)
     pos_y += a->speed_y * deltaTime;
 }
 
+void TextAnimator::hardUpdatePosX(float posx2)
+{
+    if (is_paused || !is_playing)
+        return;
+    pos_x = posx2;
+
+    prev_x = pos_x;
+    prev_y = pos_y;
+}
+
 void TextAnimator::draw(Graphics &g)
 {
     if (!is_cleaned && !is_playing)
@@ -130,6 +140,11 @@ int TextAnimator::initSettings(bool force_running)
     txt_top = t->font->getTextTopOffset(t->text, t->font_size);
 
     return 0;
+}
+
+float TextAnimator::getPosX()
+{
+    return pos_x;
 }
 
 void TextAnimator::start()

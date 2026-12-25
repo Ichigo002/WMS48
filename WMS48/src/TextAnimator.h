@@ -47,6 +47,7 @@ public:
 
 
     void update(float deltaTime);
+    void hardUpdatePosX(float posx);
     void draw(Graphics& g);
 
     void start();
@@ -62,6 +63,7 @@ public:
     bool isAnimationPaused();
 
     int initSettings(bool force_running = false);
+    float getPosX();
 
 private:
     _TextParameters* t;
