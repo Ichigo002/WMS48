@@ -1,6 +1,7 @@
 #include "BleServerBridge.h"
 #include "Protocol.h"
 
+
 #include <Arduino.h>
 
 BleServerBridge::BleServerBridge(/* args */)
@@ -14,35 +15,27 @@ BleServerBridge::~BleServerBridge()
 void BleServerBridge::begin(char *device_name)
 {
     BLEDevice::init(device_name);
-    BLEServer *pServer = BLEDevice::createServer();
-    
-    ServerCb* servcb = new ServerCb();
+    BLEDevice::setMTU(517);   // max MTU we accept
 
+    BLEServer *pServer = BLEDevice::createServer();
+
+    ServerCb* servcb = new ServerCb();
     servcb->onConnectCb = onConnectEvent;
     servcb->OnDisconnectCb = OnDisconnectEvent;
-
     pServer->setCallbacks(servcb);
 
     /* BUILDING SERVICE */
-
     BLEService *pService = pServer->createService(BLE_UUIDs::WMS_SERVICE);
-
-    
-
-
     CreateCharacteristics(pService);
-
     setCharacteristicsCallbacks();
-
-    pService->start(); // it ends building service,
+    pService->start();
 
     /* Advertising */
     BLEAdvertising *pAdvertising = BLEDevice::getAdvertising();
-
     pAdvertising->addServiceUUID(BLE_UUIDs::WMS_SERVICE);
     pAdvertising->setScanResponse(true);
-    pAdvertising->setMinPreferred(0x06);
-    pAdvertising->setMaxPreferred(0x12);
+    pAdvertising->setMinPreferred(0x06);  // 7.5 ms
+    pAdvertising->setMaxPreferred(0x0C);  // 15 ms
 
     BLEDevice::startAdvertising();
 }
