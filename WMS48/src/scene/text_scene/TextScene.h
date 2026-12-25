@@ -4,6 +4,7 @@
 #include "scene/Scene.h"
 #include "ByteReader.h"
 #include "BLE/Protocol.h"
+#include "TextAnimator.h"
 #include <Arduino.h>
 
 class TextScene : public Scene
@@ -27,11 +28,17 @@ private:
     std::vector<String> splitLinesFast(const String& text);
 
 private:
+    TextAnimator anim[4];
+
     String txt;
     std::vector<String> txts;
     uint8_t font_size;
     String font_name;
+    int speed;
+
+    uint8_t brightness;
 
     bool changed;
+    bool changed_light;
 };
 #endif

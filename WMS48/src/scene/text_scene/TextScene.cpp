@@ -4,10 +4,19 @@
 TextScene::TextScene(FontManager &font_mgr)
     : Scene(SceneIDs::TEXT_SCENE, font_mgr)
 {
+    brightness = 32;
+    speed = 0;
     txt = "";
     changed = true;
+    changed_light = true;
     font_size = 1;
     font_name = FONT_NATALIA;
+
+    for (size_t i = 0; i < 4; i++)
+    {
+        anim[i].text_settings.text = "";
+    }
+    
 }
 
 TextScene::~TextScene()
@@ -20,10 +29,18 @@ void TextScene::setup()
 
 void TextScene::onEnter()
 {
+    for (size_t i = 0; i < 4; i++)
+    {
+        anim[i].start();
+    }
 }
 
 void TextScene::onExit()
 {
+    for (size_t i = 0; i < 4; i++)
+    {
+        anim[i].stop();
+    }
 }
 
 std::vector<String> TextScene::splitLinesFast(const String &text)
@@ -117,6 +134,43 @@ void TextScene::update(float deltaTime)
             }
         }
         txts.push_back(tmp);
+
+        for (size_t i = 0; i < 4; i++)
+        {
+            if (i >= txts.size())
+                break;
+
+            anim[i].text_settings.text = txts[i];
+        }
+
+
+        int height = 0;
+
+        for (size_t i = 0; i < 4; i++)
+        {
+            anim[i].anim_settings.start_pos_y = height;
+
+            if (i >= txts.size())
+                anim[i].stop();
+            else
+            {
+                height += (font_mgr.getFont(font_name).getTextHeight(txts[i])) * font_size + 1;
+                if (anim[i].isAnimationStopped())
+                    anim[i].start();
+            }
+
+            anim[i].text_settings.brightness = brightness;
+            anim[i].text_settings.font = &font_mgr.getFont(font_name);
+            anim[i].text_settings.font_size = font_size;
+            anim[i].anim_settings.speed_x = speed;
+
+            anim[i].initSettings();
+        }
+    }
+
+    for (size_t i = 0; i < 4; i++)
+    {
+        anim[i].update(deltaTime);
     }
 }
 
@@ -124,16 +178,21 @@ void TextScene::draw(Graphics &g)
 {
     g.clear();
 
-    for (size_t i = 0; i < txts.size(); i++)
+    for (size_t i = 0; i < 4; i++)
     {
-        g.drawText(
-            0,
-            -font_mgr.getFont(font_name).max_Yoffset * (i + 1) * font_size + (font_name == FONT_MONOSPACE ? font_size : 0),
-            txts[i],
-            font_mgr.getFont(font_name),
-            font_size,
-            32);
+        anim[i].draw(g);
     }
+
+    // for (size_t i = 0; i < txts.size(); i++)
+    // {
+    //     g.drawText(
+    //         0,
+    //         -(font_mgr.getFont(font_name).max_Yoffset) * (i + 1) * font_size, //+ (font_name == FONT_MONOSPACE ? (font_size + 1): 0)
+    //         txts[i],
+    //         font_mgr.getFont(font_name),
+    //         font_size,
+    //         brightness);
+    // }
 }
 
 void TextScene::onCommand(uint8_t op_code, ByteReader *br)
@@ -144,7 +203,6 @@ void TextScene::onCommand(uint8_t op_code, ByteReader *br)
     {
     case BLE_CMD_SCENE::OP_SET_TEXT:
         br->string(txt, br->size - 1);
-        changed = true;
         break;
 
     case BLE_CMD_SCENE::OP_CHANGE_FONT_SIZE:
@@ -162,31 +220,20 @@ void TextScene::onCommand(uint8_t op_code, ByteReader *br)
         {
             font_name = FONT_NATALIA;
         }
-
         break;
-    case BLE_CMD_SCENE::OP_UPDATE_STR_IN_TEXT:
-        uint8_t mode, index;
-        br->u8(mode);
-        br->u8(index);
-        if (mode == 0x01)
-        {
-            String x = "";
-            br->string(x, br->size - 3);
-            txt = "ADD at\n= ";
-            txt += String(index) + "\n";
-            txt += x;
-        }
-        else
-        {
-            txt = "RMV at\n= ";
-            txt += String(index);
-        }
 
-        changed = true;
+    case BLE_CMD_SCENE::OP_CHG_BRIGHTNESS:
+        uint8_t brg;
+        br->u8(brg);
+
+        brightness = brg;
         break;
+    
+    //case BLE_CMD_SCENE::
 
     default:
         break;
     }
+
     changed = true;
 }

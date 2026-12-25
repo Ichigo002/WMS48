@@ -48,7 +48,7 @@ namespace BLE_CMD_SCENE {
     NAME: Change font size
     BODY:
         1. int - opcode
-        2. int - font size [0x01 = 1pt, 0x02 = 2pt]
+        2. int - font size [0x01 = 1pt, 0x02 = 2pt, 0x03 = 3pt, 0x04 = 4pt]
     */
     constexpr const uint8_t OP_CHANGE_FONT_SIZE = 0x02;
 
@@ -60,17 +60,31 @@ namespace BLE_CMD_SCENE {
     */
     constexpr const uint8_t OP_CHANGE_FONT = 0x03;
 
+    //make here below
+
     /*
-    NAME: (update difference in txt)
+    NAME: Change the brightness level
     BODY:
         1. int - opcode
-        2. int - mode of operation [0x01 = add, 0x02 = remove]
-        3. int - index in the text
-        4. string - new text [only in 'add' mode]
+        2. int - level of brightnes [0-32]
     */
-    constexpr const uint8_t OP_UPDATE_STR_IN_TEXT = 0x04;
+    constexpr const uint8_t OP_CHG_BRIGHTNESS = 0x04;
 
-    
+    /*
+    NAME: Start or stop Animation
+    BODY:
+        1. int - opcode
+        2. int - status [0x01 - off, 0x02 - on]
+    */
+    constexpr const uint8_t OP_SET_ANIM_STATUS = 0x05;
+
+    /*
+    NAME: set speed of animation
+    BODY:
+        1. int - opcode
+        2. int - speed value
+    */
+    constexpr const uint8_t OP_SET_ANIM_SPEED = 0x06;
 }
 
 #endif

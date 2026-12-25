@@ -27,6 +27,8 @@ void BleServerBridge::begin(char *device_name)
 
     BLEService *pService = pServer->createService(BLE_UUIDs::WMS_SERVICE);
 
+    
+
 
     CreateCharacteristics(pService);
 
